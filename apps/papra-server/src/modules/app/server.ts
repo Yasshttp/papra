@@ -1,14 +1,11 @@
 import type { GlobalDependencies, ServerInstanceGenerics } from './server.types';
 import { Hono } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
-import { createApiKeyMiddleware } from '../api-keys/api-keys.middlewares';
 import { parseConfig } from '../config/config';
 import { createDocumentStorageService } from '../documents/storage/documents.storage.services';
 import { createEmailsServices } from '../emails/emails.services';
 import { createLoggerMiddleware } from '../shared/logger/logger.middleware';
-import { createSubscriptionsServices } from '../subscriptions/subscriptions.services';
 import { createTaskServices } from '../tasks/tasks.services';
-import { createTrackingServices } from '../tracking/tracking.services';
 import { createAuthEmailsServices } from './auth/auth.emails.services';
 import { getAuth } from './auth/auth.services';
 import { setupDatabase } from './database/database';
@@ -22,9 +19,7 @@ async function createGlobalDependencies(partialDeps: Partial<GlobalDependencies>
   const config = partialDeps.config ?? (await parseConfig()).config;
   const db = partialDeps.db ?? setupDatabase(config.database).db;
   const emailsServices = createEmailsServices({ config });
-  const trackingServices = createTrackingServices({ config });
-  const auth = partialDeps.auth ?? getAuth({ db, config, authEmailsServices: createAuthEmailsServices({ emailsServices }), trackingServices }).auth;
-  const subscriptionsServices = createSubscriptionsServices({ config });
+  const auth = partialDeps.auth ?? getAuth({ db, config, authEmailsServices: createAuthEmailsServices({ emailsServices }) }).auth;
   const taskServices = partialDeps.taskServices ?? createTaskServices({ config });
   const documentsStorageService = partialDeps.documentsStorageService ?? createDocumentStorageService({ config });
 
@@ -34,15 +29,13 @@ async function createGlobalDependencies(partialDeps: Partial<GlobalDependencies>
     db,
     auth,
     emailsServices,
-    subscriptionsServices,
-    trackingServices,
     taskServices,
   };
 }
 
 export async function createServer(initialDeps: Partial<GlobalDependencies> = {}) {
   const dependencies = await createGlobalDependencies(initialDeps);
-  const { config, trackingServices, db } = dependencies;
+  const { config, db } = dependencies;
 
   const app = new Hono<ServerInstanceGenerics>({ strict: true });
 
@@ -54,14 +47,12 @@ export async function createServer(initialDeps: Partial<GlobalDependencies> = {}
   registerErrorMiddleware({ app });
   registerStaticAssetsRoutes({ app, config });
 
-  app.use(createApiKeyMiddleware({ db }));
-
   registerRoutes({ app, ...dependencies });
 
   return {
     app,
     shutdown: async () => {
-      await trackingServices.shutdown();
+      // Clean shutdown for single-user mode
     },
   };
 }

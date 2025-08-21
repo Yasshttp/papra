@@ -2,15 +2,11 @@ import type { Database } from './database.types';
 import { createInMemoryLoggerTransport, createLogger } from '@crowlog/logger';
 import { sql } from 'drizzle-orm';
 import { runMigrations } from '../../../migrations/migrations.usecases';
-import { apiKeyOrganizationsTable, apiKeysTable } from '../../api-keys/api-keys.tables';
 import { documentsTable } from '../../documents/documents.table';
-import { intakeEmailsTable } from '../../intake-emails/intake-emails.tables';
-import { organizationInvitationsTable, organizationMembersTable, organizationsTable } from '../../organizations/organizations.table';
-import { organizationSubscriptionsTable } from '../../subscriptions/subscriptions.tables';
+import { organizationsTable } from '../../organizations/organizations.table';
 import { taggingRuleActionsTable, taggingRuleConditionsTable, taggingRulesTable } from '../../tagging-rules/tagging-rules.tables';
 import { documentsTagsTable, tagsTable } from '../../tags/tags.table';
 import { usersTable } from '../../users/users.table';
-import { webhookDeliveriesTable, webhookEventsTable, webhooksTable } from '../../webhooks/webhooks.tables';
 import { setupDatabase } from './database';
 
 export { createInMemoryDatabase, seedDatabase };
@@ -34,21 +30,12 @@ async function createInMemoryDatabase(seedOptions: Omit<Parameters<typeof seedDa
 const seedTables = {
   users: usersTable,
   organizations: organizationsTable,
-  organizationMembers: organizationMembersTable,
   documents: documentsTable,
   tags: tagsTable,
   documentsTags: documentsTagsTable,
-  intakeEmails: intakeEmailsTable,
-  organizationSubscriptions: organizationSubscriptionsTable,
   taggingRules: taggingRulesTable,
   taggingRuleConditions: taggingRuleConditionsTable,
   taggingRuleActions: taggingRuleActionsTable,
-  apiKeys: apiKeysTable,
-  apiKeyOrganizations: apiKeyOrganizationsTable,
-  webhooks: webhooksTable,
-  webhookEvents: webhookEventsTable,
-  webhookDeliveries: webhookDeliveriesTable,
-  organizationInvitations: organizationInvitationsTable,
 } as const;
 
 type SeedTablesRows = {

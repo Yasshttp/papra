@@ -1,7 +1,15 @@
 import type { ConfigDefinition } from 'figue';
 import { z } from 'zod';
 import { booleanishSchema } from '../../config/config.schemas';
-import { parseJson } from '../../intake-emails/intake-emails.schemas';
+
+// Simple JSON parser for auth config
+const parseJson = (value: string) => {
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+};
 
 const customOAuthProviderSchema = z.object({
   providerId: z.string(),

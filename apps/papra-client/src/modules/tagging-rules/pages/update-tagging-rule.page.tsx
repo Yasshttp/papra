@@ -7,7 +7,7 @@ import { useI18n } from '@/modules/i18n/i18n.provider';
 import { queryClient } from '@/modules/shared/query/query-client';
 import { createToast } from '@/modules/ui/components/sonner';
 import { TaggingRuleForm } from '../components/tagging-rule-form.component';
-import { fetchTaggingRules, updateTaggingRule } from '../tagging-rules.services';
+import { getTaggingRule, updateTaggingRule } from '../tagging-rules.services';
 
 export const UpdateTaggingRulePage: Component = () => {
   const { t } = useI18n();
@@ -21,14 +21,7 @@ export const UpdateTaggingRulePage: Component = () => {
 
   const updateTaggingRuleMutation = useMutation(() => ({
     mutationFn: async ({ taggingRule }: { taggingRule: TaggingRuleForCreation }) => {
-      await updateTaggingRule({ 
-        organizationId: params.organizationId, 
-        taggingRuleId: params.taggingRuleId, 
-        name: taggingRule.name,
-        description: taggingRule.description,
-        conditions: taggingRule.conditions,
-        actions: taggingRule.actions,
-      });
+      await updateTaggingRule({ organizationId: params.organizationId, taggingRuleId: params.taggingRuleId, taggingRule });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['organizations', params.organizationId, 'tagging-rules'] });

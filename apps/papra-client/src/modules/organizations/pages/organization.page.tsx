@@ -6,7 +6,7 @@ import { createSignal, Show, Suspense } from 'solid-js';
 import { DocumentUploadArea } from '@/modules/documents/components/document-upload-area.component';
 import { createdAtColumn, DocumentsPaginatedList, standardActionsColumn, tagsColumn } from '@/modules/documents/components/documents-list.component';
 import { useUploadDocuments } from '@/modules/documents/documents.composables';
-import { fetchOrganizationDocuments, getOrganizationStats } from '@/modules/documents/documents.services';
+import { fetchOrganizationDocuments, getOrganizationDocumentsStats } from '@/modules/documents/documents.services';
 import { useI18n } from '@/modules/i18n/i18n.provider';
 import { Button } from '@/modules/ui/components/button';
 
@@ -26,8 +26,8 @@ export const OrganizationPage: Component = () => {
         placeholderData: keepPreviousData,
       },
       {
-        queryKey: ['organizations', params.organizationId, 'stats'],
-        queryFn: () => getOrganizationStats({ organizationId: params.organizationId }),
+        queryKey: ['organizations', params.organizationId, 'documents', 'stats'],
+        queryFn: () => getOrganizationDocumentsStats({ organizationId: params.organizationId }),
       },
     ],
   }));

@@ -1,5 +1,4 @@
 import type { Config } from '../../config/config.types';
-import type { TrackingServices } from '../../tracking/tracking.services';
 import type { Database } from '../database/database.types';
 import type { AuthEmailsServices } from './auth.emails.services';
 import { betterAuth } from 'better-auth';
@@ -19,12 +18,10 @@ export function getAuth({
   db,
   config,
   authEmailsServices,
-  trackingServices,
 }: {
   db: Database;
   config: Config;
   authEmailsServices: AuthEmailsServices;
-  trackingServices: TrackingServices;
 }) {
   const { secret } = config.auth;
 
@@ -48,7 +45,7 @@ export function getAuth({
         ? authEmailsServices.sendPasswordResetEmail
         : undefined,
     },
-    appName: 'Papra',
+    appName: 'WaraqStation',
     account: {
       accountLinking: {
         enabled: true,
@@ -76,7 +73,6 @@ export function getAuth({
         create: {
           after: async (user) => {
             logger.info({ userId: user.id }, 'User signed up');
-            trackingServices.captureUserEvent({ userId: user.id, event: 'User signed up' });
           },
         },
       },

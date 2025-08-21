@@ -1,6 +1,6 @@
-# Papra - App Client
+# WaraqStation - App Client
 
-This is the server for [Papra](https://papra.app).
+This is the frontend for WaraqStation.
 
 ## Development
 
@@ -10,7 +10,7 @@ This is the server for [Papra](https://papra.app).
 To start the development server, run:
 
 ```bash
-# Navigate to the docs directory
+# Navigate to the client directory
 cd apps/papra-client
 
 # Install dependencies

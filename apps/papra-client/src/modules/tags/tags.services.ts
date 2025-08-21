@@ -4,37 +4,37 @@ import { apiClient } from '../shared/http/api-client';
 import { coerceDates } from '../shared/http/http-client.models';
 
 export async function fetchTags({ organizationId }: { organizationId: string }) {
-  const response = await apiClient<{ tags: AsDto<Tag>[] }>({
+  const { tags } = await apiClient<{ tags: AsDto<Tag>[] }>({
     path: `/api/organizations/${organizationId}/tags`,
     method: 'GET',
   });
 
   return {
-    tags: response.tags.map(coerceDates),
+    tags: tags.map(coerceDates),
   };
 }
 
-export async function createTag({ organizationId, name, color }: { organizationId: string; name: string; color: string }) {
-  const response = await apiClient<{ tag: AsDto<Tag> }>({
+export async function createTag({ organizationId, name, color, description }: { organizationId: string; name: string; color: string; description: string }) {
+  const { tag } = await apiClient<{ tag: AsDto<Tag> }>({
     path: `/api/organizations/${organizationId}/tags`,
     method: 'POST',
-    body: { name, color },
+    body: { name, color, description },
   });
 
   return {
-    tag: coerceDates(response.tag),
+    tag: coerceDates(tag),
   };
 }
 
-export async function updateTag({ organizationId, tagId, name, color }: { organizationId: string; tagId: string; name: string; color: string }) {
-  const response = await apiClient<{ tag: AsDto<Tag> }>({
+export async function updateTag({ organizationId, tagId, name, color, description }: { organizationId: string; tagId: string; name: string; color: string; description: string }) {
+  const { tag } = await apiClient<{ tag: AsDto<Tag> }>({
     path: `/api/organizations/${organizationId}/tags/${tagId}`,
     method: 'PUT',
-    body: { name, color },
+    body: { name, color, description },
   });
 
   return {
-    tag: coerceDates(response.tag),
+    tag: coerceDates(tag),
   };
 }
 

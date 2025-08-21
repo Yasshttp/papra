@@ -15,7 +15,7 @@ export const documentsConfig = {
       stringCoercedOcrLanguagesSchema,
       ocrLanguagesSchema,
     ]),
-    default: ['eng'],
+    default: ['ara'],
     env: 'DOCUMENTS_OCR_LANGUAGES',
   },
 } as const satisfies ConfigDefinition;

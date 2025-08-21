@@ -3,7 +3,7 @@ import { basename } from 'node:path';
 import process from 'node:process';
 import * as prompts from '@clack/prompts';
 import { safely } from '@corentinth/chisels';
-import { createClient } from '@waraqstation/api-sdk';
+import { createClient } from '@papra/api-sdk';
 import { defineCommand } from 'citty';
 import mime from 'mime-types';
 import { reportClientError } from '../../../client.models';

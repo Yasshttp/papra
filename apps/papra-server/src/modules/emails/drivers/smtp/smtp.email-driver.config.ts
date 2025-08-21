@@ -1,7 +1,6 @@
 import type { ConfigDefinition } from 'figue';
 import { z } from 'zod';
 import { booleanishSchema } from '../../../config/config.schemas';
-import { parseJson } from '../../../intake-emails/intake-emails.schemas';
 
 export const smtpEmailDriverConfig = {
   host: {
@@ -33,11 +32,5 @@ export const smtpEmailDriverConfig = {
     schema: booleanishSchema,
     default: false,
     env: 'SMTP_SECURE',
-  },
-  rawConfig: {
-    doc: 'The raw configuration for the nodemailer SMTP client in JSON format for advanced use cases. If set, this will override all other config options. See https://nodemailer.com/smtp/ for more details.',
-    schema: z.string().transform(parseJson).optional(),
-    default: undefined,
-    env: 'SMTP_JSON_CONFIG',
   },
 } as const satisfies ConfigDefinition;

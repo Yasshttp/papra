@@ -3,12 +3,9 @@ import type { Database } from '../app/database/database.types';
 import type { Config } from '../config/config.types';
 import type { PlansRepository } from '../plans/plans.repository';
 import type { Logger } from '../shared/logger/logger';
-import type { SubscriptionsRepository } from '../subscriptions/subscriptions.repository';
 import type { TaggingRulesRepository } from '../tagging-rules/tagging-rules.repository';
 import type { TagsRepository } from '../tags/tags.repository';
 import type { TaskServices } from '../tasks/tasks.services';
-import type { TrackingServices } from '../tracking/tracking.services';
-import type { WebhookRepository } from '../webhooks/webhook.repository';
 import type { DocumentActivityRepository } from './document-activity/document-activity.repository';
 import type { DocumentsRepository } from './documents.repository';
 import type { Document } from './documents.types';
@@ -23,13 +20,9 @@ import { createByteCounter } from '../shared/streams/byte-counter';
 import { createSha256HashTransformer } from '../shared/streams/stream-hash';
 import { collectStreamToFile } from '../shared/streams/stream.convertion';
 import { isDefined } from '../shared/utils';
-import { createSubscriptionsRepository } from '../subscriptions/subscriptions.repository';
 import { createTaggingRulesRepository } from '../tagging-rules/tagging-rules.repository';
 import { applyTaggingRules } from '../tagging-rules/tagging-rules.usecases';
 import { createTagsRepository } from '../tags/tags.repository';
-import { createTrackingServices } from '../tracking/tracking.services';
-import { createWebhookRepository } from '../webhooks/webhook.repository';
-import { deferTriggerWebhooks } from '../webhooks/webhook.usecases';
 import { createDocumentActivityRepository } from './document-activity/document-activity.repository';
 import { deferRegisterDocumentActivityLog } from './document-activity/document-activity.usecases';
 import { createDocumentAlreadyExistsError, createDocumentNotDeletedError, createDocumentNotFoundError, createDocumentSizeTooLargeError } from './documents.errors';
@@ -48,11 +41,6 @@ export async function createDocument({
   documentsStorageService,
   generateDocumentId = generateDocumentIdImpl,
   plansRepository,
-  subscriptionsRepository,
-  trackingServices,
-  taggingRulesRepository,
-  tagsRepository,
-  webhookRepository,
   documentActivityRepository,
   taskServices,
   logger = createLogger({ namespace: 'documents:usecases' }),
@@ -67,20 +55,14 @@ export async function createDocument({
   documentsStorageService: DocumentStorageService;
   generateDocumentId?: () => string;
   plansRepository: PlansRepository;
-  subscriptionsRepository: SubscriptionsRepository;
-  trackingServices: TrackingServices;
-  taggingRulesRepository: TaggingRulesRepository;
-  tagsRepository: TagsRepository;
-  webhookRepository: WebhookRepository;
   documentActivityRepository: DocumentActivityRepository;
   taskServices: TaskServices;
   logger?: Logger;
 }) {
-  const { availableDocumentStorageBytes, maxFileSize } = await getOrganizationStorageLimits({ organizationId, plansRepository, subscriptionsRepository, documentsRepository });
+  const { availableDocumentStorageBytes, maxFileSize } = await getOrganizationStorageLimits({ organizationId, plansRepository, documentsRepository });
 
   const documentId = generateDocumentId();
   const { originalDocumentStorageKey } = buildOriginalDocumentKey({ documentId, organizationId, fileName });
-
   const { tap: hashStream, getHash } = createSha256HashTransformer();
 
   // Stream that will count the bytes of the file and throw an error if the file size exceeds the organization storage limit
@@ -120,14 +102,10 @@ export async function createDocument({
         fileName,
         organizationId,
         documentsRepository,
-        newDocumentStorageKey: originalDocumentStorageKey,
-        tagsRepository,
-        taggingRulesRepository,
         documentsStorageService,
         logger,
       })
     : await createNewDocument({
-        newDocumentStorageKey: originalDocumentStorageKey,
         fileName,
         size,
         mimeType,
@@ -137,9 +115,8 @@ export async function createDocument({
         documentsRepository,
         documentsStorageService,
         plansRepository,
-        subscriptionsRepository,
+        newDocumentStorageKey: originalDocumentStorageKey,
         documentId,
-        trackingServices,
         taskServices,
         ocrLanguages,
         logger,
@@ -150,19 +127,6 @@ export async function createDocument({
     event: 'created',
     userId,
     documentActivityRepository,
-  });
-
-  deferTriggerWebhooks({
-    webhookRepository,
-    organizationId,
-    event: 'document:created',
-    payload: {
-      documentId: document.id,
-      organizationId,
-      name: document.name,
-      createdAt: document.createdAt,
-      updatedAt: document.updatedAt,
-    },
   });
 
   return { document };
@@ -186,11 +150,6 @@ export async function createDocumentCreationUsecase({
   const deps = {
     documentsRepository: initialDeps.documentsRepository ?? createDocumentsRepository({ db }),
     plansRepository: initialDeps.plansRepository ?? createPlansRepository({ config }),
-    subscriptionsRepository: initialDeps.subscriptionsRepository ?? createSubscriptionsRepository({ db }),
-    trackingServices: initialDeps.trackingServices ?? createTrackingServices({ config }),
-    taggingRulesRepository: initialDeps.taggingRulesRepository ?? createTaggingRulesRepository({ db }),
-    tagsRepository: initialDeps.tagsRepository ?? createTagsRepository({ db }),
-    webhookRepository: initialDeps.webhookRepository ?? createWebhookRepository({ db }),
     documentActivityRepository: initialDeps.documentActivityRepository ?? createDocumentActivityRepository({ db }),
 
     ocrLanguages: initialDeps.ocrLanguages ?? config.documents.ocrLanguages,
@@ -213,10 +172,7 @@ async function handleExistingDocument({
   userId,
   organizationId,
   documentsRepository,
-  tagsRepository,
-  taggingRulesRepository,
   documentsStorageService,
-  newDocumentStorageKey,
   logger,
 }: {
   existingDocument: Document;
@@ -224,26 +180,14 @@ async function handleExistingDocument({
   userId?: string;
   organizationId: string;
   documentsRepository: DocumentsRepository;
-  tagsRepository: TagsRepository;
-  taggingRulesRepository: TaggingRulesRepository;
   documentsStorageService: DocumentStorageService;
-  newDocumentStorageKey: string;
   logger: Logger;
 }) {
   if (!existingDocument.isDeleted) {
-    await documentsStorageService.deleteFile({ storageKey: newDocumentStorageKey });
-
     throw createDocumentAlreadyExistsError();
   }
 
-  logger.info({ documentId: existingDocument.id }, 'Document already exists, restoring for deduplication');
-
-  const [, { document: restoredDocument }] = await Promise.all([
-    tagsRepository.removeAllTagsFromDocument({ documentId: existingDocument.id }),
-    documentsRepository.restoreDocument({ documentId: existingDocument.id, organizationId, name: fileName, userId }),
-  ]);
-
-  await applyTaggingRules({ document: restoredDocument, taggingRulesRepository, tagsRepository });
+  const { document: restoredDocument } = await documentsRepository.restoreDocument({ documentId: existingDocument.id, organizationId, name: fileName, userId });
 
   return { document: restoredDocument };
 }
@@ -256,12 +200,10 @@ async function createNewDocument({
   userId,
   organizationId,
   plansRepository,
-  subscriptionsRepository,
   documentsRepository,
   documentsStorageService,
   newDocumentStorageKey,
   documentId,
-  trackingServices,
   taskServices,
   ocrLanguages = [],
   logger,
@@ -276,8 +218,7 @@ async function createNewDocument({
   documentsRepository: DocumentsRepository;
   documentsStorageService: DocumentStorageService;
   plansRepository: PlansRepository;
-  subscriptionsRepository: SubscriptionsRepository;
-  trackingServices: TrackingServices;
+
   newDocumentStorageKey: string;
   taskServices: TaskServices;
   ocrLanguages?: string[];
@@ -286,7 +227,7 @@ async function createNewDocument({
   // TODO: wrap in a transaction
 
   // Recheck for quota after saving the file to the storage
-  const { availableDocumentStorageBytes } = await getOrganizationStorageLimits({ organizationId, plansRepository, subscriptionsRepository, documentsRepository });
+  const { availableDocumentStorageBytes } = await getOrganizationStorageLimits({ organizationId, plansRepository, documentsRepository });
 
   if (size > availableDocumentStorageBytes) {
     logger.error({ size, availableDocumentStorageBytes }, 'Document size exceeds organization storage limit after being saved');
@@ -324,7 +265,7 @@ async function createNewDocument({
   });
 
   if (isDefined(userId)) {
-    trackingServices.captureUserEvent({ userId, event: 'Document created' });
+    // trackingServices.captureUserEvent({ userId, event: 'Document created' }); // Removed trackingServices
   }
 
   logger.info({ documentId, userId, organizationId }, 'Document created');

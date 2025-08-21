@@ -1,6 +1,6 @@
 import type { RouteDefinitionContext } from '../app/server.types';
 import { z } from 'zod';
-import { API_KEY_PERMISSIONS } from '../api-keys/api-keys.constants';
+//import { API_KEY_PERMISSIONS } from '../api-keys/api-keys.constants';
 import { requireAuthentication } from '../app/auth/auth.middleware';
 import { getUser } from '../app/auth/auth.models';
 import { createDocumentActivityRepository } from '../documents/document-activity/document-activity.repository';
@@ -12,8 +12,6 @@ import { organizationIdSchema } from '../organizations/organization.schemas';
 import { createOrganizationsRepository } from '../organizations/organizations.repository';
 import { ensureUserIsInOrganization } from '../organizations/organizations.usecases';
 import { validateJsonBody, validateParams } from '../shared/validation/validation';
-import { createWebhookRepository } from '../webhooks/webhook.repository';
-import { deferTriggerWebhooks } from '../webhooks/webhook.usecases';
 import { TagColorRegex } from './tags.constants';
 import { createTagNotFoundError } from './tags.errors';
 import { createTagsRepository } from './tags.repository';
@@ -148,7 +146,6 @@ function setupDeleteTagRoute({ app, db }: RouteDefinitionContext) {
 function setupAddTagToDocumentRoute({ app, db }: RouteDefinitionContext) {
   app.post(
     '/api/organizations/:organizationId/documents/:documentId/tags',
-    requireAuthentication({ apiKeyPermissions: [API_KEY_PERMISSIONS.DOCUMENTS.UPDATE, API_KEY_PERMISSIONS.TAGS.READ] }),
     validateParams(z.object({
       organizationId: organizationIdSchema,
       documentId: documentIdSchema,
@@ -166,7 +163,7 @@ function setupAddTagToDocumentRoute({ app, db }: RouteDefinitionContext) {
 
       const tagsRepository = createTagsRepository({ db });
       const organizationsRepository = createOrganizationsRepository({ db });
-      const webhookRepository = createWebhookRepository({ db });
+    
       const documentsRepository = createDocumentsRepository({ db });
       const documentActivityRepository = createDocumentActivityRepository({ db });
 
@@ -187,12 +184,7 @@ function setupAddTagToDocumentRoute({ app, db }: RouteDefinitionContext) {
 
       await tagsRepository.addTagToDocument({ tagId, documentId });
 
-      deferTriggerWebhooks({
-        webhookRepository,
-        organizationId,
-        event: 'document:tag:added',
-        payload: { documentId, organizationId, tagId, tagName: tag.name },
-      });
+    
 
       deferRegisterDocumentActivityLog({
         documentId,
@@ -210,7 +202,6 @@ function setupAddTagToDocumentRoute({ app, db }: RouteDefinitionContext) {
 function setupRemoveTagFromDocumentRoute({ app, db }: RouteDefinitionContext) {
   app.delete(
     '/api/organizations/:organizationId/documents/:documentId/tags/:tagId',
-    requireAuthentication({ apiKeyPermissions: [API_KEY_PERMISSIONS.DOCUMENTS.UPDATE, API_KEY_PERMISSIONS.TAGS.READ] }),
     validateParams(z.object({
       organizationId: organizationIdSchema,
       documentId: documentIdSchema,
@@ -224,7 +215,7 @@ function setupRemoveTagFromDocumentRoute({ app, db }: RouteDefinitionContext) {
 
       const tagsRepository = createTagsRepository({ db });
       const organizationsRepository = createOrganizationsRepository({ db });
-      const webhookRepository = createWebhookRepository({ db });
+ 
       const documentActivityRepository = createDocumentActivityRepository({ db });
       const documentsRepository = createDocumentsRepository({ db });
 
@@ -245,12 +236,6 @@ function setupRemoveTagFromDocumentRoute({ app, db }: RouteDefinitionContext) {
 
       await tagsRepository.removeTagFromDocument({ tagId, documentId });
 
-      deferTriggerWebhooks({
-        webhookRepository,
-        organizationId,
-        event: 'document:tag:removed',
-        payload: { documentId, organizationId, tagId, tagName: tag.name },
-      });
 
       deferRegisterDocumentActivityLog({
         documentId,

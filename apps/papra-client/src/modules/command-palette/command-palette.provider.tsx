@@ -55,7 +55,7 @@ export const CommandPaletteProvider: ParentComponent = (props) => {
   const { setColorMode } = useThemeStore();
 
   const searchDocs = debounce(async ({ searchQuery }: { searchQuery: string }) => {
-    const [result] = await safely(searchDocuments({ query: searchQuery, organizationId: params.organizationId, pageIndex: 0, pageSize: 5 }));
+    const [result] = await safely(searchDocuments({ searchQuery, organizationId: params.organizationId, pageIndex: 0, pageSize: 5 }));
 
     const { documents = [] } = result ?? {};
 

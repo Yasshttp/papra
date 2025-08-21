@@ -1,10 +1,10 @@
 import { queryClient } from '@/modules/shared/query/query-client';
-import { updateCurrentUser } from './users.services';
+import { updateUser } from './users.services';
 
 export function useUpdateCurrentUser() {
   return {
-    updateCurrentUser: async ({ name, email }: { name: string; email: string }) => {
-      await updateCurrentUser({ name, email });
+    updateCurrentUser: async ({ name }: { name: string }) => {
+      await updateUser({ name });
 
       await queryClient.invalidateQueries({
         queryKey: ['users'],

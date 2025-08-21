@@ -1,18 +1,26 @@
 {
-  "name": "@waraqstation/api-sdk",
+  "name": "@papra/api-sdk",
   "type": "module",
   "version": "1.0.2",
   "packageManager": "pnpm@10.12.3",
-  "description": "Api SDK for WaraqStation, the Arabic document management platform.",
+  "description": "Api SDK for Papra, the document archiving platform.",
   "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
   "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/papra-hq/papra",
+    "directory": "packages/api-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/papra-hq/papra/issues"
+  },
   "keywords": [
-    "waraqstation",
+    "papra",
     "api",
     "sdk",
     "document",
-    "arabic",
-    "management"
+    "archiving",
+    "storage"
   ],
   "exports": {
     ".": "./dist/index.js",

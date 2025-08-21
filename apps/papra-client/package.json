@@ -4,9 +4,10 @@
   "version": "0.8.2",
   "private": true,
   "packageManager": "pnpm@10.12.3",
-  "description": "WaraqStation Arabic document management frontend client",
+  "description": "WaraqStation frontend client",
   "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
   "license": "AGPL-3.0-or-later",
+  "repository": {},
   "engines": {
     "node": ">=22.0.0"
   },

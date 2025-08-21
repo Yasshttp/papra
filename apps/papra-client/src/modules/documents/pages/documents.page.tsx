@@ -43,7 +43,7 @@ export const DocumentsPage: Component = () => {
     ],
   }));
 
-  const getFilteredTags = () => query[2].data?.tags.filter((tag: any) => getFiltererTagIds().includes(tag.id)) ?? [];
+  const getFilteredTags = () => query[2].data?.tags.filter(tag => getFiltererTagIds().includes(tag.id)) ?? [];
   const hasFilters = () => getFiltererTagIds().length > 0;
 
   return (

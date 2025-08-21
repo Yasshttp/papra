@@ -1,17 +1,25 @@
 {
-  "name": "@waraqstation/cli",
+  "name": "@papra/cli",
   "type": "module",
   "version": "0.0.2",
   "packageManager": "pnpm@10.12.3",
-  "description": "Command line interface for WaraqStation, the Arabic document management platform.",
+  "description": "Command line interface for Papra, the document archiving platform.",
   "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
   "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/papra-hq/papra",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/papra-hq/papra/issues"
+  },
   "keywords": [
-    "waraqstation",
+    "papra",
     "cli",
     "document",
-    "arabic",
-    "management"
+    "archiving",
+    "storage"
   ],
   "exports": {
     ".": "./dist/cli.js",
@@ -21,7 +29,7 @@
   "module": "./dist/cli.js",
   "types": "./dist/cli.d.ts",
   "bin": {
-    "waraqstation": "./bin/waraqstation.mjs"
+    "papra": "./bin/papra.mjs"
   },
   "files": [
     "bin",
@@ -40,7 +48,7 @@
   "dependencies": {
     "@clack/prompts": "^0.10.1",
     "@corentinth/chisels": "^1.3.1",
-    "@waraqstation/api-sdk": "workspace:*",
+    "@papra/api-sdk": "workspace:*",
     "citty": "^0.1.6",
     "conf": "^13.1.0",
     "mime-types": "^3.0.1",

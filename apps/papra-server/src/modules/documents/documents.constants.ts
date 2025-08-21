@@ -5,5 +5,9 @@ export const DOCUMENT_ID_REGEX = createPrefixedIdRegex({ prefix: DOCUMENT_ID_PRE
 
 export const ORIGINAL_DOCUMENTS_STORAGE_KEY = 'originals';
 
-// Arabic-focused OCR languages for WaraqStation
-export const OCR_LANGUAGES = ['ara', 'eng', 'fas', 'urd', 'heb', 'tur', 'kur'] as const;
+// Hardcoding languages list for now, as the config schema is used in the doc app, the import of @papra/lecture fucks things up at build time due to tesseract
+// but would love to use the actual list from @papra/lecture
+//
+// import { ocrLanguages } from '@papra/lecture';
+// console.log(JSON.stringify(ocrLanguages));
+export const OCR_LANGUAGES = ['ara'] as const;

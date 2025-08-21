@@ -1,4 +1,6 @@
 import type { Logger } from '@crowlog/logger';
+// Replaced @papra/lecture with a minimal OCR/text extraction placeholder to avoid tesseract issues during dev
+import { extractTextFromFile } from '../shared/ocr/extract-text.placeholder';
 import { createLogger } from '../shared/logger/logger';
 import { getStreamSha256Hash } from '../shared/streams/stream-hash';
 
@@ -10,30 +12,20 @@ export async function getFileHash({ fileStream }: { fileStream: ReadableStream<U
 
 export async function extractDocumentText({
   file,
-  ocrLanguages = ['ara', 'eng'],
+  ocrLanguages,
   logger = createLogger({ namespace: 'documents:services' }),
 }: {
   file: File;
   ocrLanguages?: string[];
   logger?: Logger;
 }) {
-  try {
-    // For now, return empty text content
-    // In a real implementation, you would integrate with an OCR service
-    // that supports Arabic text extraction (e.g., Tesseract.js, Google Vision API, etc.)
-    logger.info({ fileName: file.name, ocrLanguages }, 'Text extraction requested for Arabic document');
-    
-    return {
-      text: '',
-      extractorName: 'waraqstation-ocr',
-    };
-  } catch (error) {
-    logger.error({ error, fileName: file.name }, 'Error while extracting text from Arabic document');
-    
-    return {
-      text: '',
-      extractorName: 'waraqstation-ocr',
-      error: error instanceof Error ? error.message : 'Unknown error',
-    };
+  const { textContent, error, extractorName } = await extractTextFromFile({ file, config: { tesseract: { languages: ocrLanguages } } });
+
+  if (error) {
+    logger.error({ error, extractorName }, 'Error while extracting text from document');
   }
+
+  return {
+    text: textContent ?? '',
+  };
 }

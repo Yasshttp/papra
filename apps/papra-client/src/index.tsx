@@ -29,6 +29,7 @@ render(
         children={routes}
         root={props => (
           <QueryClientProvider client={queryClient}>
+
             <Suspense>
               <I18nProvider>
                 <ConfirmModalProvider>

@@ -10,7 +10,7 @@ export function registerAuthRoutes({ app, auth, config }: RouteDefinitionContext
     async context => auth.handler(context.req.raw),
   );
 
-  app.use('*', async (context: Context, next) => {
+  app.use('/api/*', async (context: Context, next) => {
     const session = await auth.api.getSession({ headers: context.req.raw.headers });
 
     if (session) {
@@ -23,7 +23,7 @@ export function registerAuthRoutes({ app, auth, config }: RouteDefinitionContext
   });
 
   if (config.env === 'test') {
-    app.use('*', async (context: Context, next) => {
+    app.use('/api/*', async (context: Context, next) => {
       const overrideUserId: unknown = get(context.env, 'loggedInUserId');
 
       if (isDefined(overrideUserId) && typeof overrideUserId === 'string') {

@@ -2,7 +2,7 @@
   "name": "@waraqstation/root",
   "version": "0.3.0",
   "packageManager": "pnpm@10.12.3",
-  "description": "WaraqStation Arabic document management monorepo root",
+  "description": "WaraqStation document management monorepo root",
   "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
   "license": "AGPL-3.0-or-later",
   "keywords": [],

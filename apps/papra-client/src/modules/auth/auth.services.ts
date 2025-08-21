@@ -4,6 +4,7 @@ import type { SsoProviderConfig } from './auth.types';
 import { genericOAuthClient } from 'better-auth/client/plugins';
 import { createAuthClient as createBetterAuthClient } from 'better-auth/solid';
 import { buildTimeConfig } from '../config/config';
+import { createDemoAuthClient } from './auth.demo.services';
 
 export function createAuthClient() {
   const client = createBetterAuthClient({
@@ -36,7 +37,9 @@ export const {
   forgetPassword,
   resetPassword,
   sendVerificationEmail,
-} = createAuthClient();
+} = buildTimeConfig.isDemoMode
+  ? createDemoAuthClient()
+  : createAuthClient();
 
 export async function authWithProvider({ provider, config }: { provider: SsoProviderConfig; config: Config }) {
   const isCustomProvider = config.auth.providers.customs.some(({ providerId }) => providerId === provider.key);

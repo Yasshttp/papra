@@ -14,7 +14,7 @@ import { DocumentsPage } from './modules/documents/pages/documents.page';
 import { fetchOrganizations } from './modules/organizations/organizations.services';
 import { CreateFirstOrganizationPage } from './modules/organizations/pages/create-first-organization.page';
 import { CreateOrganizationPage } from './modules/organizations/pages/create-organization.page';
-import { MembersPage } from './modules/organizations/pages/members.page';
+// Invitations and members routes removed for single-user mode
 import { OrganizationPage } from './modules/organizations/pages/organization.page';
 import { OrganizationsSettingsPage } from './modules/organizations/pages/organizations-settings.page';
 import { OrganizationsPage } from './modules/organizations/pages/organizations.page';
@@ -50,7 +50,7 @@ export const routes: RouteDefinition[] = [
                 <Show when={query.data?.organizations}>
                   {getOrgs => (
                     <Switch>
-                      <Match when={getLatestOrganizationId() && getOrgs().some((org: any) => org.id === getLatestOrganizationId())}>
+                      <Match when={getLatestOrganizationId() && getOrgs().some(org => org.id === getLatestOrganizationId())}>
                         <Navigate href={`/organizations/${getLatestOrganizationId()}`} />
                       </Match>
 
@@ -123,10 +123,8 @@ export const routes: RouteDefinition[] = [
                 path: '/tagging-rules/:taggingRuleId',
                 component: UpdateTaggingRulePage,
               },
-              {
-                path: '/members',
-                component: MembersPage,
-              },
+              
+
             ],
           },
           {

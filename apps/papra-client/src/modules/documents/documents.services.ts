@@ -10,14 +10,14 @@ export async function uploadDocument({
   file: File;
   organizationId: string;
 }) {
-  const response = await apiClient<{ document: AsDto<Document> }>({
+  const { document } = await apiClient<{ document: AsDto<Document> }>({
     method: 'POST',
     path: `/api/organizations/${organizationId}/documents`,
     body: getFormData({ file }),
   });
 
   return {
-    document: coerceDates(response.document),
+    document: coerceDates(document),
   };
 }
 
@@ -34,7 +34,10 @@ export async function fetchOrganizationDocuments({
     tags?: string[];
   };
 }) {
-  const response = await apiClient<{ documents: AsDto<Document>[]; documentsCount: number }>({
+  const {
+    documents,
+    documentsCount,
+  } = await apiClient<{ documents: AsDto<Document>[]; documentsCount: number }>({
     method: 'GET',
     path: `/api/organizations/${organizationId}/documents`,
     query: {
@@ -45,8 +48,8 @@ export async function fetchOrganizationDocuments({
   });
 
   return {
-    documentsCount: response.documentsCount,
-    documents: response.documents.map(coerceDates),
+    documentsCount,
+    documents: documents.map(coerceDates),
   };
 }
 
@@ -59,7 +62,10 @@ export async function fetchOrganizationDeletedDocuments({
   pageIndex: number;
   pageSize: number;
 }) {
-  const response = await apiClient<{ documents: AsDto<Document>[]; documentsCount: number }>({
+  const {
+    documents,
+    documentsCount,
+  } = await apiClient<{ documents: AsDto<Document>[]; documentsCount: number }>({
     method: 'GET',
     path: `/api/organizations/${organizationId}/documents/deleted`,
     query: {
@@ -69,8 +75,8 @@ export async function fetchOrganizationDeletedDocuments({
   });
 
   return {
-    documentsCount: response.documentsCount,
-    documents: response.documents.map(coerceDates),
+    documentsCount,
+    documents: documents.map(coerceDates),
   };
 }
 
@@ -100,19 +106,6 @@ export async function restoreDocument({
   });
 }
 
-export async function permanentlyDeleteDocument({
-  documentId,
-  organizationId,
-}: {
-  documentId: string;
-  organizationId: string;
-}) {
-  await apiClient({
-    method: 'DELETE',
-    path: `/api/organizations/${organizationId}/documents/${documentId}/permanently`,
-  });
-}
-
 export async function fetchDocument({
   documentId,
   organizationId,
@@ -120,13 +113,13 @@ export async function fetchDocument({
   documentId: string;
   organizationId: string;
 }) {
-  const response = await apiClient<{ document: AsDto<Document> }>({
+  const { document } = await apiClient<{ document: AsDto<Document> }>({
     method: 'GET',
     path: `/api/organizations/${organizationId}/documents/${documentId}`,
   });
 
   return {
-    document: coerceDates(response.document),
+    document: coerceDates(document),
   };
 }
 
@@ -137,91 +130,109 @@ export async function fetchDocumentFile({
   documentId: string;
   organizationId: string;
 }) {
-  const response = await apiClient<Blob>({
+  const blob = await apiClient({
     method: 'GET',
     path: `/api/organizations/${organizationId}/documents/${documentId}/file`,
+    responseType: 'blob',
   });
 
-  return response;
+  return blob;
 }
 
 export async function searchDocuments({
   organizationId,
-  query,
+  searchQuery,
   pageIndex,
   pageSize,
 }: {
   organizationId: string;
-  query: string;
+  searchQuery: string;
   pageIndex: number;
   pageSize: number;
 }) {
-  const response = await apiClient<{ documents: AsDto<Document>[]; documentsCount: number }>({
+  const {
+    documents,
+  } = await apiClient<{ documents: AsDto<Document>[] }>({
     method: 'GET',
     path: `/api/organizations/${organizationId}/documents/search`,
     query: {
-      q: query,
+      searchQuery,
       pageIndex,
       pageSize,
     },
   });
 
   return {
-    documentsCount: response.documentsCount,
-    documents: response.documents.map(coerceDates),
+    documents: documents.map(coerceDates),
   };
 }
 
-export async function getOrganizationStats({
-  organizationId,
-}: {
-  organizationId: string;
-}) {
-  const response = await apiClient<{ organizationStats: { documentsCount: number; documentsSize: number } }>({
+export async function getOrganizationDocumentsStats({ organizationId }: { organizationId: string }) {
+  const { organizationStats } = await apiClient<{ organizationStats: { documentsCount: number; documentsSize: number } }>({
     method: 'GET',
-    path: `/api/organizations/${organizationId}/stats`,
+    path: `/api/organizations/${organizationId}/documents/statistics`,
   });
 
-  return {
-    organizationStats: response.organizationStats,
-  };
+  return { organizationStats };
+}
+
+export async function deleteAllTrashDocuments({ organizationId }: { organizationId: string }) {
+  await apiClient({
+    method: 'DELETE',
+    path: `/api/organizations/${organizationId}/documents/trash`,
+  });
+}
+
+export async function deleteTrashDocument({ documentId, organizationId }: { documentId: string; organizationId: string }) {
+  await apiClient({
+    method: 'DELETE',
+    path: `/api/organizations/${organizationId}/documents/trash/${documentId}`,
+  });
 }
 
 export async function updateDocument({
   documentId,
   organizationId,
+  content,
   name,
-  tags,
 }: {
   documentId: string;
   organizationId: string;
+  content?: string;
   name?: string;
-  tags?: string[];
 }) {
-  const response = await apiClient<{ document: AsDto<Document> }>({
-    method: 'PUT',
+  const { document } = await apiClient<{ document: AsDto<Document> }>({
+    method: 'PATCH',
     path: `/api/organizations/${organizationId}/documents/${documentId}`,
-    body: { name, tags },
+    body: { content, name },
   });
 
   return {
-    document: coerceDates(response.document),
+    document: coerceDates(document),
   };
 }
 
 export async function fetchDocumentActivities({
   documentId,
   organizationId,
+  pageIndex,
+  pageSize,
 }: {
   documentId: string;
   organizationId: string;
+  pageIndex: number;
+  pageSize: number;
 }) {
-  const response = await apiClient<{ activities: AsDto<DocumentActivity>[] }>({
+  const { activities } = await apiClient<{ activities: AsDto<DocumentActivity>[] }>({
     method: 'GET',
-    path: `/api/organizations/${organizationId}/documents/${documentId}/activities`,
+    path: `/api/organizations/${organizationId}/documents/${documentId}/activity`,
+    query: {
+      pageIndex,
+      pageSize,
+    },
   });
 
   return {
-    activities: response.activities.map(coerceDates),
+    activities: activities.map(coerceDates),
   };
 }

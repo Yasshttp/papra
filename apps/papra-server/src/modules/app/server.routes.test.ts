@@ -36,9 +36,6 @@ describe('server routes', () => {
       'GET /api/config',
 
       // Authentication is handled by payload signature verification
-      'POST /api/intake-emails/ingest',
-
-      // Stripe stuff
       'POST /api/stripe/webhook',
     ];
 

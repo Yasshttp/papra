@@ -10,7 +10,6 @@ import { useConfig } from '@/modules/config/config.provider';
 import { useDocumentUpload } from '@/modules/documents/components/document-import-status.component';
 import { GlobalDropArea } from '@/modules/documents/components/global-drop-area.component';
 import { useI18n } from '@/modules/i18n/i18n.provider';
-
 import { cn } from '@/modules/shared/style/cn';
 import { useThemeStore } from '@/modules/theme/theme.store';
 import { Button } from '@/modules/ui/components/button';
@@ -36,7 +35,7 @@ const MenuItemButton: Component<MenuItem> = (props) => {
   );
 };
 
-function getReleaseUrl({ version, packageName = '@waraqstation/app-server' }: { version: string; packageName?: string }) {
+function getReleaseUrl({ version, packageName = '@papra/app-server' }: { version: string; packageName?: string }) {
   const encodedVersion = encodeURIComponent(`${packageName}@${version}`);
 
   return `https://github.com/papra-hq/papra/releases/tag/${encodedVersion}`;
@@ -188,7 +187,6 @@ export const SidenavLayout: ParentComponent<{
   const params = useParams();
   const { openCommandPalette } = useCommandPalette();
   const navigate = useNavigate();
-
   const { t } = useI18n();
 
   const { promptImport, uploadDocuments } = useDocumentUpload({ getOrganizationId: () => params.organizationId });
@@ -244,23 +242,11 @@ export const SidenavLayout: ParentComponent<{
             <DropdownMenu>
               <DropdownMenuTrigger as={Button} class="relative text-base hidden sm:flex" variant="outline" aria-label="User menu" size="icon">
                 <div class="i-tabler-user size-4"></div>
-
               </DropdownMenuTrigger>
               <DropdownMenuContent class="min-w-48">
                 <DropdownMenuItem class="flex items-center gap-2 cursor-pointer" as={A} href="/settings">
                   <div class="i-tabler-settings size-4 text-muted-foreground"></div>
                   {t('user-menu.account-settings')}
-                </DropdownMenuItem>
-
-                <DropdownMenuItem class="flex items-center gap-2 cursor-pointer" as={A} href="/api-keys">
-                  <div class="i-tabler-key size-4 text-muted-foreground"></div>
-                  {t('user-menu.api-keys')}
-                </DropdownMenuItem>
-
-                <DropdownMenuItem class="flex items-center gap-2 cursor-pointer" as={A} href="/invitations">
-                  <div class="i-tabler-mail-plus size-4 text-muted-foreground"></div>
-                  {t('user-menu.invitations')}
-
                 </DropdownMenuItem>
 
                 <DropdownMenuSub>

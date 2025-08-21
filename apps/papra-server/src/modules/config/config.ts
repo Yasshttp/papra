@@ -11,13 +11,10 @@ import { documentsConfig } from '../documents/documents.config';
 import { documentStorageConfig } from '../documents/storage/document-storage.config';
 import { emailsConfig } from '../emails/emails.config';
 import { ingestionFolderConfig } from '../ingestion-folders/ingestion-folders.config';
-import { intakeEmailsConfig } from '../intake-emails/intake-emails.config';
 import { organizationsConfig } from '../organizations/organizations.config';
 import { organizationPlansConfig } from '../plans/plans.config';
 import { createLogger } from '../shared/logger/logger';
-import { subscriptionsConfig } from '../subscriptions/subscriptions.config';
 import { tasksConfig } from '../tasks/tasks.config';
-import { trackingConfig } from '../tracking/tracking.config';
 import { booleanishSchema, trustedOriginsSchema } from './config.schemas';
 
 export const configDefinition = {
@@ -89,25 +86,22 @@ export const configDefinition = {
   auth: authConfig,
   ingestionFolder: ingestionFolderConfig,
   tasks: tasksConfig,
-  intakeEmails: intakeEmailsConfig,
   emails: emailsConfig,
   organizations: organizationsConfig,
   organizationPlans: organizationPlansConfig,
-  subscriptions: subscriptionsConfig,
-  tracking: trackingConfig,
 } as const satisfies ConfigDefinition;
 
 const logger = createLogger({ namespace: 'config' });
 
 export async function parseConfig({ env = process.env }: { env?: Record<string, string | undefined> } = {}) {
   const { config: configFromFile } = await loadConfig({
-    name: 'papra',
+    name: 'waraqstation',
     rcFile: false,
     globalRc: false,
     dotenv: false,
     packageJson: false,
     envName: false,
-    cwd: env.PAPRA_CONFIG_DIR ?? process.cwd(),
+    cwd: env.WARAQSTATION_CONFIG_DIR ?? process.cwd(),
   });
 
   const [configResult, configError] = safelySync(() => defineConfig(configDefinition, { envSource: env, defaults: configFromFile }));

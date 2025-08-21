@@ -1,6 +1,6 @@
-# Papra - App server
+# WaraqStation - App server
 
-This is the server for [Papra](https://papra.app).
+This is the server for WaraqStation.
 
 ## Development
 

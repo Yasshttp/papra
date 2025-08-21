@@ -33,7 +33,7 @@ jobs:
 
       - name: Type check
         # Exclude docs as their are some typing issues we are ok with for now
-        run: pnpm -r --parallel -F "!@waraqstation/docs" typecheck
+        run: pnpm -r --parallel -F "!@papra/docs" typecheck
 
       # Tests are run using vitest projects
       - name: Run tests

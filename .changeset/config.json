@@ -2,11 +2,11 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": [
     "@changesets/changelog-github",
-    { "repo": "waraqstation/waraqstation"} 
+    { "repo": "papra-hq/papra"} 
   ],
   "commit": false,
   "fixed": [
-    ["@waraqstation/app-client", "@waraqstation/app-server"]
+    ["@papra/app-client", "@papra/app-server"]
   ],
   "access": "public",
   "baseBranch": "main",

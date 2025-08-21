@@ -24,7 +24,7 @@ export default defineConfig({
     presetWebFonts({
       provider: 'bunny',
       fonts: {
-        sans: 'Inter:400,500,600,700,800,900',
+        sans: 'Noto Sans Arabic:400,500,600,700,800,900',
       },
     }),
     presetIcons({

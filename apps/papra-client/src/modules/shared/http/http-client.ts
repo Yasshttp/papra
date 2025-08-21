@@ -1,5 +1,6 @@
 import type { FetchOptions, ResponseType } from 'ofetch';
 import { ofetch } from 'ofetch';
+import { buildTimeConfig } from '@/modules/config/config';
 
 export { ResponseType };
 export type HttpClientOptions<R extends ResponseType = 'json'> = Omit<FetchOptions<R>, 'baseURL'> & { url: string; baseUrl?: string };
