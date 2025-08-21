@@ -1,4 +1,4 @@
-# @papra/docs
+# @waraqstation/docs
 
 ## 0.5.3
 

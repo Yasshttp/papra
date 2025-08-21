@@ -1,4 +1,4 @@
-import type { EventName } from '@papra/webhooks';
+import type { EventName } from '@waraqstation/webhooks';
 import type { Database } from '../app/database/database.types';
 import type { Webhook, WebhookDeliveryInsert, WebhookEvent } from './webhooks.types';
 import { injectArguments } from '@corentinth/chisels';

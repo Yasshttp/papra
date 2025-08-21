@@ -1,5 +1,5 @@
 ---
-"@papra/app-client": patch
+"@waraqstation/app-client": patch
 ---
 
 Simplified i18n tooling + improved performances

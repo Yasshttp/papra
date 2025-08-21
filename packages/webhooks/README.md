@@ -6,13 +6,13 @@ This package is used to trigger and easily consume webhooks from Papra.
 
 ```bash
 # using pnpm
-pnpm add @papra/webhooks
+pnpm add @waraqstation/webhooks
 
 # using npm
-npm install @papra/webhooks
+npm install @waraqstation/webhooks
 
 # using yarn
-yarn add @papra/webhooks
+yarn add @waraqstation/webhooks
 ```
 
 ## License
@@ -21,7 +21,7 @@ This project is licensed under the AGPL-3.0 License - see the [LICENSE](./LICENS
 
 ## Community
 
-Join the community on [Papra's Discord server](https://papra.app/discord) to discuss the project, ask questions, or get help.
+Join the community on [Papra's Discord server](https://waraqstation.app/discord) to discuss the project, ask questions, or get help.
 
 ## Credits
 

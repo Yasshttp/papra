@@ -22,7 +22,7 @@ export const DocumentTagPicker: Component<{
 
   const options = () => query.data?.tags || [];
 
-  const getSelectedTags = () => query.data?.tags.filter(tag => getSelectedTagIds().includes(tag.id)) ?? [];
+  const getSelectedTags = () => query.data?.tags.filter((tag: Tag) => getSelectedTagIds().includes(tag.id)) ?? [];
   const setSelectedTags = (tags: Tag[]) => setSelectedTagIds(tags.map(tag => tag.id));
 
   return (
@@ -33,11 +33,11 @@ export const DocumentTagPicker: Component<{
       value={getSelectedTags()}
       onChange={(tags: Tag[]) => {
         props.onTagsChange?.({ tags });
-        const addedTags = tags.filter(tag => !getSelectedTags().find(t => t.id === tag.id));
-        const removedTags = getSelectedTags().filter(tag => !tags.find(t => t.id === tag.id));
+        const addedTags = tags.filter(tag => !getSelectedTags().find((t: Tag) => t.id === tag.id));
+        const removedTags = getSelectedTags().filter((tag: Tag) => !tags.find((t: Tag) => t.id === tag.id));
 
-        addedTags.forEach(tag => props.onTagAdded?.({ tag }));
-        removedTags.forEach(tag => props.onTagRemoved?.({ tag }));
+        addedTags.forEach((tag: Tag) => props.onTagAdded?.({ tag }));
+        removedTags.forEach((tag: Tag) => props.onTagRemoved?.({ tag }));
 
         setSelectedTags(tags);
       }}

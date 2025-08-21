@@ -1,16 +1,12 @@
 {
-  "name": "@papra/app-client",
+  "name": "@waraqstation/app-client",
   "type": "module",
   "version": "0.8.2",
   "private": true,
   "packageManager": "pnpm@10.12.3",
-  "description": "Papra frontend client",
+  "description": "WaraqStation Arabic document management frontend client",
   "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
   "license": "AGPL-3.0-or-later",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/papra-hq/papra"
-  },
   "engines": {
     "node": ">=22.0.0"
   },

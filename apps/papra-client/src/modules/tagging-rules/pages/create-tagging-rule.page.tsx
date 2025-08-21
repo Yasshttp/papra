@@ -14,7 +14,13 @@ export const CreateTaggingRulePage: Component = () => {
 
   const createTaggingRuleMutation = useMutation(() => ({
     mutationFn: async ({ taggingRule }: { taggingRule: TaggingRuleForCreation }) => {
-      await createTaggingRule({ taggingRule, organizationId: params.organizationId });
+      await createTaggingRule({ 
+        organizationId: params.organizationId,
+        name: taggingRule.name,
+        description: taggingRule.description,
+        conditions: taggingRule.conditions,
+        actions: taggingRule.actions,
+      });
     },
     onSuccess: () => {
       createToast({

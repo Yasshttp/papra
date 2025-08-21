@@ -1,4 +1,4 @@
-# @papra/webhooks
+# @waraqstation/webhooks
 
 ## 0.2.0
 

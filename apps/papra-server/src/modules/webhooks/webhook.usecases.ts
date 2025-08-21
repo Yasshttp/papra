@@ -1,8 +1,8 @@
-import type { EventName, WebhookPayloads } from '@papra/webhooks';
+import type { EventName, WebhookPayloads } from '@waraqstation/webhooks';
 import type { Logger } from '../shared/logger/logger';
 import type { WebhookRepository } from './webhook.repository';
 import type { Webhook } from './webhooks.types';
-import { triggerWebhook as triggerWebhookServiceImpl } from '@papra/webhooks';
+import { triggerWebhook as triggerWebhookServiceImpl } from '@waraqstation/webhooks';
 import pLimit from 'p-limit';
 import { createDeferable } from '../shared/async/defer';
 import { createLogger } from '../shared/logger/logger';

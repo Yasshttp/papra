@@ -1,4 +1,4 @@
-# @papra/api-sdk
+# @waraqstation/api-sdk
 
 ## 1.0.2
 

@@ -1,5 +1,5 @@
 ---
-"@papra/app-client": patch
+"@waraqstation/app-client": patch
 ---
 
 Added content edition support in demo mode

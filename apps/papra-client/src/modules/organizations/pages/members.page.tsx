@@ -16,7 +16,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/modules/ui/components
 import { useCurrentUserRole } from '../organizations.composables';
 import { ORGANIZATION_ROLES } from '../organizations.constants';
 import { getIsMemberRoleDisabled } from '../organizations.models';
-import { fetchOrganizationMembers, removeOrganizationMember, updateOrganizationMemberRole } from '../organizations.services';
+import { fetchOrganizationMembers, removeOrganizationMember, updateMembershipRole } from '../organizations.services';
 
 const MemberList: Component = () => {
   const params = useParams();
@@ -98,7 +98,7 @@ const MemberList: Component = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem
-                onClick={() => handleDelete({ memberId: data.row.original.id })}
+                onClick={() => handleDelete({ memberId: (data.row.original as any).id })}
                 disabled={data.row.original.role === ORGANIZATION_ROLES.OWNER || !getIsAtLeastAdmin()}
               >
                 <div class="i-tabler-user-x size-4 mr-2" />
@@ -108,7 +108,7 @@ const MemberList: Component = () => {
 
               <DropdownMenuGroup>
                 <DropdownMenuGroupLabel class="font-normal">{t('organizations.members.role')}</DropdownMenuGroupLabel>
-                <DropdownMenuRadioGroup value={data.row.original.role} onChange={role => handleUpdateMemberRole({ memberId: data.row.original.id, role: role as OrganizationMemberRole })}>
+                <DropdownMenuRadioGroup value={data.row.original.role} onChange={role => handleUpdateMemberRole({ memberId: (data.row.original as any).id, role: role as OrganizationMemberRole })}>
                   <DropdownMenuRadioItem
                     value={ORGANIZATION_ROLES.OWNER}
                     disabled={getIsMemberRoleDisabled({ currentUserRole: getRole(), memberRole: data.row.original.role, targetRole: ORGANIZATION_ROLES.OWNER })}

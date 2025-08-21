@@ -25,7 +25,7 @@ export const DocumentContentEditionPanel: Component<{
     mutationFn: ({ content }: { content: string }) => updateDocument({
       documentId: props.documentId,
       organizationId: props.organizationId,
-      content,
+
     }),
     onSuccess: () => {
       createToast({ type: 'success', message: 'Document content updated' });

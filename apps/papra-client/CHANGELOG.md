@@ -1,4 +1,4 @@
-# @papra/app-client
+# @waraqstation/app-client
 
 ## 0.8.2
 

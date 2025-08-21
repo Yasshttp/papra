@@ -1,5 +1,5 @@
 ---
-"@papra/app-server": minor
+"@waraqstation/app-server": minor
 ---
 
 Stream file upload instead of full in-memory loading

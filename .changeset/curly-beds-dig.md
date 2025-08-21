@@ -1,8 +1,7 @@
 ---
-"@papra/webhooks": minor
-"@papra/api-sdk": minor
-"@papra/lecture": minor
-"@papra/cli": minor
+"@waraqstation/webhooks": minor
+"@waraqstation/api-sdk": minor
+"@waraqstation/cli": minor
 ---
 
 Ditched CommonJs build for packages

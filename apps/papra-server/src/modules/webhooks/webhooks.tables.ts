@@ -1,4 +1,4 @@
-import { EVENT_NAMES } from '@papra/webhooks';
+import { EVENT_NAMES } from '@waraqstation/webhooks';
 import { integer, sqliteTable, text, unique } from 'drizzle-orm/sqlite-core';
 import { organizationsTable } from '../organizations/organizations.table';
 import { createPrimaryKeyField, createTimestampColumns } from '../shared/db/columns.helpers';

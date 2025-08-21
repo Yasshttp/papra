@@ -143,7 +143,7 @@ export const DocumentPage: Component = () => {
       const { activities } = await fetchDocumentActivities({
         documentId: params.documentId,
         organizationId: params.organizationId,
-        pageIndex: pageParam,
+
         pageSize: activityPageSize,
       });
 
@@ -251,7 +251,7 @@ export const DocumentPage: Component = () => {
                     <div class="flex-1">
                       <DocumentTagPicker
                         organizationId={params.organizationId}
-                        tagIds={getDocument().tags.map(tag => tag.id)}
+                        tagIds={getDocument().tags.map((tag: any) => tag.id)}
                         onTagAdded={async ({ tag }) => {
                           await addTagToDocument({
                             documentId: params.documentId,

@@ -1,25 +1,17 @@
 {
-  "name": "@papra/webhooks",
+  "name": "@waraqstation/webhooks",
   "type": "module",
   "version": "0.2.0",
   "packageManager": "pnpm@10.12.3",
-  "description": "Webhooks helper library for Papra, the document archiving platform.",
+  "description": "Webhooks helper library for WaraqStation, the Arabic document management platform.",
   "author": "Corentin Thomasset <corentinth@proton.me> (https://corentin.tech)",
   "license": "AGPL-3.0-or-later",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/papra-hq/papra",
-    "directory": "packages/webhooks"
-  },
-  "bugs": {
-    "url": "https://github.com/papra-hq/papra/issues"
-  },
   "keywords": [
-    "papra",
+    "waraqstation",
     "webhooks",
     "document",
-    "archiving",
-    "storage"
+    "arabic",
+    "management"
   ],
   "exports": {
     ".": "./dist/index.js",

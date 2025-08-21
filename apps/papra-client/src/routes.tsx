@@ -2,8 +2,6 @@ import type { RouteDefinition } from '@solidjs/router';
 import { Navigate, useParams } from '@solidjs/router';
 import { useQuery } from '@tanstack/solid-query';
 import { Match, Show, Suspense, Switch } from 'solid-js';
-import { ApiKeysPage } from './modules/api-keys/pages/api-keys.page';
-import { CreateApiKeyPage } from './modules/api-keys/pages/create-api-key.page';
 import { createProtectedPage } from './modules/auth/middleware/protected-page.middleware';
 import { EmailValidationRequiredPage } from './modules/auth/pages/email-validation-required.page';
 import { LoginPage } from './modules/auth/pages/login.page';
@@ -13,13 +11,9 @@ import { ResetPasswordPage } from './modules/auth/pages/reset-password.page';
 import { DeletedDocumentsPage } from './modules/documents/pages/deleted-documents.page';
 import { DocumentPage } from './modules/documents/pages/document.page';
 import { DocumentsPage } from './modules/documents/pages/documents.page';
-import { IntakeEmailsPage } from './modules/intake-emails/pages/intake-emails.page';
-import { InvitationsPage } from './modules/invitations/pages/invitations.page';
 import { fetchOrganizations } from './modules/organizations/organizations.services';
 import { CreateFirstOrganizationPage } from './modules/organizations/pages/create-first-organization.page';
 import { CreateOrganizationPage } from './modules/organizations/pages/create-organization.page';
-import { InvitationsListPage } from './modules/organizations/pages/invitations-list.page';
-import { InviteMemberPage } from './modules/organizations/pages/invite-member.page';
 import { MembersPage } from './modules/organizations/pages/members.page';
 import { OrganizationPage } from './modules/organizations/pages/organization.page';
 import { OrganizationsSettingsPage } from './modules/organizations/pages/organizations-settings.page';
@@ -34,9 +28,6 @@ import { OrganizationLayout } from './modules/ui/layouts/organization.layout';
 import { SettingsLayout } from './modules/ui/layouts/settings.layout';
 import { CurrentUserProvider, useCurrentUser } from './modules/users/composables/useCurrentUser';
 import { UserSettingsPage } from './modules/users/pages/user-settings.page';
-import { CreateWebhookPage } from './modules/webhooks/pages/create-webhook.page';
-import { EditWebhookPage } from './modules/webhooks/pages/edit-webhook.page';
-import { WebhooksPage } from './modules/webhooks/pages/webhooks.page';
 
 export const routes: RouteDefinition[] = [
   {
@@ -59,7 +50,7 @@ export const routes: RouteDefinition[] = [
                 <Show when={query.data?.organizations}>
                   {getOrgs => (
                     <Switch>
-                      <Match when={getLatestOrganizationId() && getOrgs().some(org => org.id === getLatestOrganizationId())}>
+                      <Match when={getLatestOrganizationId() && getOrgs().some((org: any) => org.id === getLatestOrganizationId())}>
                         <Navigate href={`/organizations/${getLatestOrganizationId()}`} />
                       </Match>
 
@@ -136,15 +127,6 @@ export const routes: RouteDefinition[] = [
                 path: '/members',
                 component: MembersPage,
               },
-              {
-                path: '/invite',
-                component: InviteMemberPage,
-              },
-              {
-                path: '/invitations',
-                component: InvitationsListPage,
-              },
-
             ],
           },
           {
@@ -154,22 +136,6 @@ export const routes: RouteDefinition[] = [
               {
                 path: '/',
                 component: OrganizationsSettingsPage,
-              },
-              {
-                path: '/webhooks/create',
-                component: CreateWebhookPage,
-              },
-              {
-                path: '/webhooks/:webhookId',
-                component: EditWebhookPage,
-              },
-              {
-                path: '/intake-emails',
-                component: IntakeEmailsPage,
-              },
-              {
-                path: '/webhooks',
-                component: WebhooksPage,
               },
             ],
           },
@@ -192,18 +158,6 @@ export const routes: RouteDefinition[] = [
       {
         path: '/settings',
         component: UserSettingsPage,
-      },
-      {
-        path: '/api-keys',
-        component: ApiKeysPage,
-      },
-      {
-        path: '/api-keys/create',
-        component: CreateApiKeyPage,
-      },
-      {
-        path: '/invitations',
-        component: InvitationsPage,
       },
     ],
   },

@@ -35,7 +35,7 @@ export const CurrentOrganizationProvider: ParentComponent = (props) => {
         <currentOrganizationContext.Provider
           value={{
             organizations: getData().organizations,
-            getCurrentOrganization: () => getData().organizations.find(organization => organization.id === getCurrentOrganizationId()) ?? getData().organizations[0],
+            getCurrentOrganization: () => getData().organizations.find((organization: any) => organization.id === getCurrentOrganizationId()) ?? getData().organizations[0],
             setCurrentOrganization: ({ organizationId }) => {
               setCurrentOrganizationId(organizationId);
             },

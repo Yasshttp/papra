@@ -105,7 +105,7 @@ const OrganizationLayoutSideNav: Component = () => {
               options={[...queries[0].data?.organizations ?? [], { id: 'create' }]}
               optionValue="id"
               optionTextValue="name"
-              value={queries[0].data?.organizations.find(organization => organization.id === params.organizationId)}
+              value={queries[0].data?.organizations.find((organization: any) => organization.id === params.organizationId)}
               onChange={(value) => {
                 if (!value || value.id === params.organizationId) {
                   return;

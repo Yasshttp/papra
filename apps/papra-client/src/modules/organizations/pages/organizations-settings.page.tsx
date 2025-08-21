@@ -10,7 +10,7 @@ import { useConfig } from '@/modules/config/config.provider';
 import { useI18n } from '@/modules/i18n/i18n.provider';
 import { useConfirmModal } from '@/modules/shared/confirm';
 import { createForm } from '@/modules/shared/form/form';
-import { getCustomerPortalUrl } from '@/modules/subscriptions/subscriptions.services';
+
 import { Button } from '@/modules/ui/components/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/modules/ui/components/card';
 import { createToast } from '@/modules/ui/components/sonner';
@@ -64,49 +64,7 @@ const DeleteOrganizationCard: Component<{ organization: Organization }> = (props
   );
 };
 
-export const SubscriptionCard: Component<{ organization: Organization }> = (props) => {
-  const { config } = useConfig();
 
-  if (!config.isSubscriptionsEnabled) {
-    return null;
-  }
-
-  const [getIsLoading, setIsLoading] = createSignal(false);
-  const { t } = useI18n();
-
-  const goToCustomerPortal = async () => {
-    setIsLoading(true);
-
-    const [result, error] = await safely(getCustomerPortalUrl({ organizationId: props.organization.id }));
-
-    if (error) {
-      createToast({ type: 'error', message: t('organization.settings.subscription.error') });
-      setIsLoading(false);
-
-      return;
-    }
-
-    window.open(result.customerPortalUrl, '_blank');
-
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-  };
-
-  return (
-    <Card class="flex flex-col sm:flex-row justify-between gap-4 sm:items-center p-6 ">
-      <div>
-        <div class="font-semibold">{t('organization.settings.subscription.title')}</div>
-        <div class="text-sm text-muted-foreground">
-          {t('organization.settings.subscription.description')}
-        </div>
-      </div>
-      <Button onClick={goToCustomerPortal} isLoading={getIsLoading()} class="flex-shrink-0" disabled={buildTimeConfig.isDemoMode}>
-        {t('organization.settings.subscription.manage')}
-      </Button>
-    </Card>
-  );
-};
 
 const UpdateOrganizationNameCard: Component<{ organization: Organization }> = (props) => {
   const { updateOrganization } = useUpdateOrganization();
@@ -189,7 +147,7 @@ export const OrganizationsSettingsPage: Component = () => {
 
               <div class="mt-6 flex flex-col gap-6">
                 <UpdateOrganizationNameCard organization={getOrganization()} />
-                <SubscriptionCard organization={getOrganization()} />
+        
                 <DeleteOrganizationCard organization={getOrganization()} />
               </div>
             </>
